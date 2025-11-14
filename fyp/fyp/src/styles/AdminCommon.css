@@ -1,0 +1,27 @@
+/* Admin Common Styles */
+.admin-page {
+  padding: 30px;
+}
+
+.placeholder {
+  background-color: white;
+  padding: 60px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  color: #6b7280;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 20px;
+  }
+
+  .placeholder {
+    padding: 40px 20px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,33 @@
+RewriteEngine On
+RewriteBase /FYPs/
+
+# CORS and Security Headers
+<IfModule mod_headers.c>
+    # Allow any localhost origin for development
+    SetEnvIf Origin "^http://localhost(:[0-9]+)?$" AccessControlAllowOrigin=$0
+    SetEnvIf Origin "^http://127\.0\.0\.1(:[0-9]+)?$" AccessControlAllowOrigin=$0
+    Header set Access-Control-Allow-Origin "%{AccessControlAllowOrigin}e" env=AccessControlAllowOrigin
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    
+    # Allow opener for Google OAuth popup - use unsafe-none for cross-origin popup communication
+    Header set Cross-Origin-Opener-Policy "unsafe-none"
+</IfModule>
+
+# Handle OPTIONS requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ - [L]
+
+# Rewrite /api/ to /backend/api/ (preserve query string)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ backend/api/$1 [L,QSA]
+
+# Allow direct access to real files and directories  
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*)$ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*)$ - [L]
+
+

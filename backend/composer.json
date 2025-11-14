@@ -1,0 +1,15 @@
+{
+    "name": "ourgrammar/backend",
+    "description": "Backend API for Grammar Learning Platform",
+    "require-dev": {
+        "composer-plugin-api": "^2.6"
+    },
+    "require": {
+        "stripe/stripe-php": "^18.1",
+        "adyen/php-api-library": "^28.3",
+        "xunwu659/hitpay-sdk": "^1.0",
+        "guzzlehttp/guzzle": "^7.10",
+        "phpmailer/phpmailer": "^7.0",
+        "tecnickcom/tcpdf": "^6.10"
+    }
+}
